@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROYAL FOOD — Premium Restaurant Network</title>
+<link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- HEADER -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" onclick="closeRestaurantDetail()">
+        <span class="logo-crown anim-float">♛</span>
+        <div class="logo-text">
+          <span class="logo-title">ROYAL FOOD</span>
+          <span class="logo-sub">PREMIUM NETWORK</span>
+        </div>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu">
+        <a href="#home" class="nav-link active" onclick="closeRestaurantDetail()">Home</a>
+        <a href="#restaurants" class="nav-link" onclick="closeRestaurantDetail()">Restaurants</a>
+        <a href="#menu" class="nav-link" onclick="closeRestaurantDetail()">Menu</a>
+        <a href="#offers" class="nav-link" onclick="closeRestaurantDetail()">Offers</a>
+        <a href="#about" class="nav-link" onclick="closeRestaurantDetail()">About Us</a>
+        <a href="#contact" class="nav-link" onclick="closeRestaurantDetail()">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-admin-trigger anim-pulse-border" onclick="openAdminDashboard()" title="Admin Panel">
+          <span>⚙ Admin</span>
+        </button>
+        <button class="cart-btn" onclick="toggleCart(true)" aria-label="Savatcha">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">Cart</span>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+        <button id="mobile-toggle" class="mobile-toggle" aria-label="Menyu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW -->
+  <main id="main-view">
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=85" alt="Royal Food Luxury Interior" />
+        <div class="hero-overlay"></div>
+        <div class="hero-glow-orb orb-1"></div>
+        <div class="hero-glow-orb orb-2"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-badge stagger-item">♛ EXCLUSIVE GASTRONOMY NETWORK</div>
+        <h1 class="hero-title stagger-item">ROYAL FOOD</h1>
+        <p class="hero-subtitle stagger-item">Taste The Luxury</p>
+        <p class="hero-desc stagger-item">Premium taomlar, yuqori sifat va unutilmas lazzat.</p>
+        <div class="hero-buttons stagger-item">
+          <a href="#menu" class="btn btn-gold btn-shine">Explore Menu</a>
+          <a href="#restaurants" class="btn btn-outline">Order Now</a>
+        </div>
+        <div class="hero-stats stagger-item">
+          <div class="stat-box">
+            <strong>5</strong>
+            <span>Premium Restoran</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <strong>50+</strong>
+            <span>Eksklyuziv Taomlar</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-box">
+            <strong>4.9 ★</strong>
+            <span>Mijozlar Bahosi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESTAURANTS SECTION -->
+    <section id="restaurants" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">OUR NETWORK</span>
+          <h2 class="section-title">5 ta Hashamatli Restoran</h2>
+          <p class="section-desc">Har bir restoran o‘ziga xos muhit, professional oshpazlar va noyob menyuga ega. Alohida sahifani ochish uchun restoran ustiga bosing.</p>
+        </div>
+        <div id="restaurants-grid" class="restaurants-grid"></div>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS SECTION -->
+    <section id="bestsellers" class="section section-dark-brown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">CHEF'S SELECTION</span>
+          <h2 class="section-title">Eng Mashhur Taomlar (Best Sellers)</h2>
+          <p class="section-desc">Mijozlarimiz eng ko‘p buyurtma beradigan saralangan premium taomlar.</p>
+        </div>
+        <div id="bestsellers-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- FULL MENU (50 PRODUCTS + SEARCH & FILTER) -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">ROYAL COLLECTION</span>
+          <h2 class="section-title">To‘liq Menyu — 50 ta Eksklyuziv Taom</h2>
+          <p class="section-desc">Restoran, kategoriya yoki narx bo‘yicha saralang va sevimli taomingizni savatchaga qo‘shing.</p>
+        </div>
+
+        <!-- SEARCH & FILTER CONTROLS -->
+        <div class="filter-panel reveal">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Taom nomi yoki tarkibi bo‘yicha qidiring..." />
+          </div>
+
+          <div class="filter-controls">
+            <select id="filter-restaurant" aria-label="Restoran bo'yicha filter">
+              <option value="all">Barcha Restoranlar (5)</option>
+              <option value="royal-burger">1. ROYAL BURGER</option>
+              <option value="italian-house">2. ITALIAN HOUSE</option>
+              <option value="asian-taste">3. ASIAN TASTE</option>
+              <option value="steak-house">4. STEAK HOUSE</option>
+              <option value="sweet-royal">5. SWEET ROYAL</option>
+            </select>
+
+            <select id="filter-category" aria-label="Kategoriya bo'yicha filter">
+              <option value="all">Barcha Kategoriyalar</option>
+              <option value="Burger">Burgerlar</option>
+              <option value="Pasta & Pizza">Pasta va Pizza</option>
+              <option value="Osiyo taomlari">Osiyo taomlari</option>
+              <option value="Steak & Go‘sht">Steak va Go‘sht</option>
+              <option value="Shirinliklar">Shirinliklar</option>
+            </select>
+
+            <select id="sort-price" aria-label="Narx bo'yicha saralash">
+              <option value="default">Saralash: Standart</option>
+              <option value="popular">Eng mashhur taomlar</option>
+              <option value="price-asc">Narx: Arzondan qimmatga</option>
+              <option value="price-desc">Narx: Qimmatdan arzonga</option>
+            </select>
+
+            <button id="btn-popular-only" class="btn-filter-toggle" type="button">★ Faqat Mashhurlar</button>
+          </div>
+        </div>
+
+        <div id="menu-counter" class="menu-counter">Jami: 50 ta mahsulot ko‘rsatilmoqda</div>
+        <div id="products-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- SPECIAL OFFERS -->
+    <section id="offers" class="section section-dark-brown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">PRIVILEGE CLUB</span>
+          <h2 class="section-title">Special Offers — Maxsus Chegirmalar</h2>
+          <p class="section-desc">Royal Food tarmog‘ining maxsus takliflari va VIP setlaridan foydalaning.</p>
+        </div>
+        <div class="offers-grid">
+          <div class="offer-card reveal">
+            <div class="offer-badge">-25% VIP SET</div>
+            <h3>Royal Steak & Dessert Duo</h3>
+            <p>Istalgan Ribeye yoki Tomahawk steak buyurtma qiling va Sweet Royal desertiga 25% chegirma oling.</p>
+            <div class="offer-footer">
+              <span class="offer-code">PROMO: ROYAL25</span>
+              <a href="#menu" class="btn btn-gold btn-sm btn-shine">Tanlash</a>
+            </div>
+          </div>
+          <div class="offer-card reveal">
+            <div class="offer-badge">BEPUL YETKAZISH</div>
+            <h3>Tungi Qirollik Ziyofati</h3>
+            <p>200,000 so‘mdan yuqori barcha buyurtmalar Toshkent bo‘ylab maxsus termokonteynerlarda bepul yetkaziladi.</p>
+            <div class="offer-footer">
+              <span class="offer-code">24/7 XIZMAT</span>
+              <a href="#menu" class="btn btn-gold btn-sm btn-shine">Buyurtma berish</a>
+            </div>
+          </div>
+          <div class="offer-card reveal">
+            <div class="offer-badge">1 + 1 AKSIYA</div>
+            <h3>Royal Burger Friday</h3>
+            <p>Har juma kuni Royal Truffle Wagyu Burger xarid qilganingizda ikkinchi klassik burger sovg‘a sifatida taqdim etiladi.</p>
+            <div class="offer-footer">
+              <span class="offer-code">HAR JUMA</span>
+              <a href="#menu" class="btn btn-gold btn-sm btn-shine">Menyuga o‘tish</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85" alt="Royal Food Chef & Interior" />
+          <div class="about-exp anim-float-slow">
+            <strong>10+ YIL</strong>
+            <span>Oliy Gastronomiya Tajribasi</span>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <span class="section-tag">ABOUT US</span>
+          <h2 class="section-title">Hashamat va Lazzat Mukammalligi</h2>
+          <p><strong>ROYAL FOOD</strong> — bu shunchaki restoranlar tarmog‘i emas, balki yuqori gastronomik madaniyat markazidir. Bizning 5 ta ixtisoslashgan restoranlarimizda dunyoning eng sara retseptlari yangi, ekologik toza mahsulotlar asosida tayyorlanadi.</p>
+          <p>Har bir taom xalqaro darajadagi brend-sheflar nazoratida tayyorlanib, sizning dasturxoningizga qirollarga xos ko‘rinishda yetkazib beriladi.</p>
+          <div class="about-features">
+            <div class="about-feat"><span>✦</span> 100% Halol va Saralangan Mahsulotlar</div>
+            <div class="about-feat"><span>✦</span> 5 ta Ixtisoslashgan Premium Oshxona</div>
+            <div class="about-feat"><span>✦</span> Tezkor VIP Yetkazib Berish</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section class="section section-dark-brown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">TESTIMONIALS</span>
+          <h2 class="section-title">Mijozlarimiz Fikrlari</h2>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Steak House'dagi Ribeye va Sweet Royal'dagi Pistachio Cheesecake shunchaki san'at asari! Yetkazib berish juda tez va issiq holda keldi."</p>
+            <div class="review-author">
+              <strong>Sardorbek Alimov</strong>
+              <span>Doimiy VIP mijoz</span>
+            </div>
+          </div>
+          <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Bir vaqtning o‘zida ham italyan pastasini, ham yapon rollarini bitta savatchada buyurtma qilish imkoniyati juda qulay ekan. Dizayn ham super!"</p>
+            <div class="review-author">
+              <strong>Malika Karimova</strong>
+              <span>Toshkent</span>
+            </div>
+          </div>
+          <div class="review-card reveal">
+            <div class="review-stars">★★★★★</div>
+            <p>"Royal Truffle Burger ta'mi og‘izda eriydi. Xizmat ko‘rsatish sifati va qadoqlash darajasi haqiqiy 5 yulduzli darajada."</p>
+            <div class="review-author">
+              <strong>Jasur Rahmonov</strong>
+              <span>Tadbirkor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container contact-faq-grid">
+        <!-- FAQ -->
+        <div class="faq-box reveal">
+          <span class="section-tag">FAQ</span>
+          <h2 class="section-title">Ko‘p Beriladigan Savollar</h2>
+          <div class="faq-list">
+            <div class="faq-item active">
+              <button class="faq-question">Bir vaqtda turli restoranlardan taom buyurtma qilsam bo‘ladimi? <span>+</span></button>
+              <div class="faq-answer">Ha, albatta! Royal Food yagona savatcha tizimi orqali 5 ta restorandan istalgan taomlarni bitta buyurtmada qabul qilishingiz mumkin.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Yetkazib berish qancha vaqt oladi? <span>+</span></button>
+              <div class="faq-answer">Taom tayyorlanish vaqtiga qarab o‘rtacha 30–45 daqiqa ichida maxsus termokonteynerlarda yetkazib beriladi.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Barcha go‘sht mahsulotlari halolmi? <span>+</span></button>
+              <div class="faq-answer">Ha, Royal Food tarmog‘idagi barcha 5 ta restoranda 100% sertifikatlangan halol mahsulotlardan foydalaniladi.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Banket yoki tadbirlar uchun oldindan buyurtma berish mumkinmi? <span>+</span></button>
+              <div class="faq-answer">Albatta, aloqa bo‘limi yoki telefon raqamimiz orqali bog‘lanib, VIP catering xizmatini band qilishingiz mumkin.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT US -->
+        <div class="contact-box reveal">
+          <span class="section-tag">CONTACT US</span>
+          <h2 class="section-title">Biz Bilan Bog‘laning</h2>
+          <p class="contact-sub">Savol, taklif yoki stol band qilish uchun xabar qoldiring.</p>
+          <form id="contact-form" class="luxury-form">
+            <div class="form-group">
+              <label for="c-name">Ismingiz</label>
+              <input type="text" id="c-name" required placeholder="Ismingizni kiriting" />
+            </div>
+            <div class="form-group">
+              <label for="c-phone">Telefon raqam</label>
+              <input type="tel" id="c-phone" required placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="form-group">
+              <label for="c-msg">Xabaringiz</label>
+              <textarea id="c-msg" rows="3" required placeholder="Xabaringizni yozing..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold btn-full btn-shine">Xabar Yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DEDICATED SINGLE RESTAURANT PAGE VIEW -->
+  <section id="restaurant-detail-view" class="restaurant-detail-view hidden">
+    <div class="container">
+      <button class="btn-back" onclick="closeRestaurantDetail()">← Barcha restoranlarga qaytish</button>
+      <div id="restaurant-detail-content"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo" onclick="closeRestaurantDetail()">
+          <span class="logo-crown anim-float">♛</span>
+          <div class="logo-text">
+            <span class="logo-title">ROYAL FOOD</span>
+            <span class="logo-sub">PREMIUM NETWORK</span>
+          </div>
+        </a>
+        <p>O‘zbekistondagi eng hashamatli 5 ta restoranlar tarmog‘i. Premium taomlar, yuqori sifat va unutilmas lazzat.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+          <a href="https://t.me/royalfood_uz" target="_blank" rel="noopener noreferrer" class="social-link">Telegram</a>
+          <a href="mailto:info@royalfood.uz" class="social-link">Email</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Restoranlar</h4>
+        <ul>
+          <li><a href="#restaurants" onclick="openRestaurantDetail('royal-burger')">ROYAL BURGER</a></li>
+          <li><a href="#restaurants" onclick="openRestaurantDetail('italian-house')">ITALIAN HOUSE</a></li>
+          <li><a href="#restaurants" onclick="openRestaurantDetail('asian-taste')">ASIAN TASTE</a></li>
+          <li><a href="#restaurants" onclick="openRestaurantDetail('steak-house')">STEAK HOUSE</a></li>
+          <li><a href="#restaurants" onclick="openRestaurantDetail('sweet-royal')">SWEET ROYAL</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa Ma'lumotlari</h4>
+        <ul class="footer-info">
+          <li><strong>Telefon:</strong> <a href="tel:+998712009999">+998 (71) 200-99-99</a></li>
+          <li><strong>Email:</strong> <a href="mailto:info@royalfood.uz">info@royalfood.uz</a></li>
+          <li><strong>Manzil:</strong> Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</li>
+          <li><strong>Ish vaqti:</strong> Har kuni 10:00 — 02:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 ROYAL FOOD — Premium Restaurant Network. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-backdrop" class="drawer-backdrop" onclick="toggleCart(false)"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>♛ Sizning Savatchangiz</h3>
+      <button class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="cart-items"></div>
+
+    <div id="cart-footer" class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Mahsulotlar soni:</span>
+        <strong id="cart-total-count">0 ta</strong>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Umumiy narx:</span>
+        <strong id="cart-total-price">0 so‘m</strong>
+      </div>
+      <button id="btn-open-checkout" class="btn btn-gold btn-full btn-shine" onclick="openCheckoutModal()">Buyurtma Berish</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeCheckoutModal()"></div>
+    <div class="modal-box modal-anim">
+      <div class="modal-header">
+        <h3>♛ Buyurtmani Rasmiylashtirish</h3>
+        <button class="close-btn" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <div id="checkout-form-view">
+        <div class="checkout-preview">
+          <h4>Tanlangan mahsulotlar:</h4>
+          <ul id="checkout-items-list"></ul>
+          <div class="checkout-totals">
+            <span>Jami soni: <strong id="checkout-count">0 ta</strong></span>
+            <span>Umumiy summa: <strong id="checkout-total">0 so‘m</strong></span>
+          </div>
+        </div>
+
+        <form id="order-form" class="luxury-form">
+          <div class="form-group">
+            <label for="order-name">1. Ismingiz *</label>
+            <input type="text" id="order-name" placeholder="To‘liq ismingiz" required />
+          </div>
+          <div class="form-group">
+            <label for="order-phone">2. Telefon raqam *</label>
+            <input type="tel" id="order-phone" placeholder="+998 90 123 45 67" required />
+          </div>
+          <div class="form-group">
+            <label for="order-address">3. Manzil *</label>
+            <input type="text" id="order-address" placeholder="Tuman, ko‘cha, uy va xonadon raqami" required />
+          </div>
+          <p id="order-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-gold btn-full btn-shine">Buyurtmani Tasdiqlash</button>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" class="checkout-success hidden">
+        <div class="success-icon anim-bounce-in">✓</div>
+        <h3>BUYURTMANGIZ QABUL QILINDI! TEZ ORADA SIZ BILAN BOG‘LANAMIZ.</h3>
+        <p id="order-receipt-id"></p>
+        <button class="btn btn-gold" onclick="closeCheckoutModal()">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECT ADMIN DASHBOARD MODAL (NO PASSWORD GATE) -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeAdminModal()"></div>
+    <div class="modal-box modal-box-xl modal-anim">
+      <div class="modal-header">
+        <h3>♛ ROYAL FOOD — ADMIN DASHBOARD</h3>
+        <button class="close-btn" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="admin-dashboard-view" class="admin-dashboard-view">
+        <!-- STATS CARDS -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <span>Jami Buyurtmalar</span>
+            <strong id="stat-total-orders">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>Mahsulotlar Soni</span>
+            <strong id="stat-total-products">50</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>Umumiy Savdo</span>
+            <strong id="stat-total-revenue">0 so‘m</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>Mijozlar Soni</span>
+            <strong id="stat-total-customers">0</strong>
+          </div>
+        </div>
+
+        <!-- ADMIN TABS -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('orders', this)">Buyurtmalar va Mijozlar</button>
+          <button class="admin-tab" onclick="switchAdminTab('products', this)">Mahsulotlarni Boshqarish</button>
+          <button class="admin-tab" onclick="switchAdminTab('add-product', this)">+ Yangi Mahsulot Qo‘shish</button>
+        </div>
+
+        <!-- TAB 1: ORDERS & CUSTOMERS -->
+        <div id="admin-tab-orders" class="admin-tab-panel">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID / Vaqt</th>
+                  <th>Mijoz Ma'lumotlari</th>
+                  <th>Manzil</th>
+                  <th>Taomlar</th>
+                  <th>Summa</th>
+                  <th>Holat (Status)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: PRODUCTS MANAGEMENT -->
+        <div id="admin-tab-products" class="admin-tab-panel hidden">
+          <div class="admin-prod-filter">
+            <input type="text" id="admin-prod-search" placeholder="Mahsulot qidirish..." oninput="renderAdminProducts()" />
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Rasm</th>
+                  <th>Taom Nomi</th>
+                  <th>Restoran</th>
+                  <th>Narxi (so‘m)</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: ADD NEW PRODUCT -->
+        <div id="admin-tab-add-product" class="admin-tab-panel hidden">
+          <form id="admin-add-product-form" class="luxury-form admin-add-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Taom nomi *</label>
+                <input type="text" id="new-prod-name" required placeholder="Masalan: Royal Gold Steak" />
+              </div>
+              <div class="form-group">
+                <label>Restoran *</label>
+                <select id="new-prod-restaurant" required>
+                  <option value="royal-burger">ROYAL BURGER</option>
+                  <option value="italian-house">ITALIAN HOUSE</option>
+                  <option value="asian-taste">ASIAN TASTE</option>
+                  <option value="steak-house">STEAK HOUSE</option>
+                  <option value="sweet-royal">SWEET ROYAL</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Narxi (so‘m) *</label>
+                <input type="number" id="new-prod-price" required min="5000" step="1000" placeholder="95000" />
+              </div>
+              <div class="form-group">
+                <label>Tayyorlanish vaqti *</label>
+                <input type="text" id="new-prod-time" required placeholder="20 daqiqa" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Rasm URL manzili *</label>
+              <input type="url" id="new-prod-image" required placeholder="https://images.unsplash.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Tarkibi *</label>
+              <input type="text" id="new-prod-ingredients" required placeholder="Mol go‘shti, trufel sousi, pishloq..." />
+            </div>
+            <div class="form-group">
+              <label>Tavsifi *</label>
+              <textarea id="new-prod-desc" rows="2" required placeholder="Taom haqida qisqacha ta'rif..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold btn-shine">Mahsulotni Bazaga Qo‘shish</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
